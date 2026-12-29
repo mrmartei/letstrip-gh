@@ -3,197 +3,48 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Let's Trip GH | Your Next Adventure Awaits You</title>
-  <meta name="description" content="Let's Trip GH: Ghanaian-owned travel and tourism. Tours, adventure, holiday packages, travel services and cultural experiences across Ghana and beyond." />
-  <style>
-    :root { --ink:#0f0f0f; --muted:#6b6b6b; --line:#ebebe6; --bg:#fafaf7; --accent:#0a7a4b; --gold:#f2b705; --red:#c8102e; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
-    a { color: inherit; text-decoration: none; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-    .stripe { height: 4px; background: linear-gradient(90deg, var(--red) 33%, var(--gold) 33% 66%, var(--accent) 66%); }
-    nav.top { position: sticky; top: 0; background: rgba(250,250,247,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
-    nav.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 16px; padding-bottom: 16px; flex-wrap: wrap; }
-    .logo { font-weight: 700; letter-spacing: -0.02em; font-size: 18px; }
-    .logo span { color: var(--accent); }
-    .menu { display: flex; gap: 22px; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
-    .menu a:hover { color: var(--ink); }
-    .btn { display: inline-block; padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; }
-    .btn-primary { background: var(--ink); color: #fff; }
-    .btn-ghost { border: 1px solid var(--line); background: #fff; }
-    .hero { padding: 104px 0 88px; }
-    .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); font-weight: 600; margin-bottom: 18px; }
-    h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 14ch; }
-    .lead { font-size: 19px; color: var(--muted); max-width: 52ch; margin-top: 24px; }
-    .tagline { margin-top: 28px; font-weight: 600; letter-spacing: -.01em; }
-    .actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
-    section.block { padding: 80px 0; border-top: 1px solid var(--line); }
-    h2 { font-size: 34px; letter-spacing: -.02em; margin-bottom: 20px; line-height: 1.15; }
-    h3 { font-size: 18px; margin-bottom: 8px; letter-spacing: -.01em; }
-    p + p { margin-top: 16px; }
-    .muted { color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin-top: 40px; }
-    .card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
-    .card p { color: var(--muted); font-size: 15px; }
-    ul.plain { list-style: none; margin-top: 24px; }
-    ul.plain li { padding: 14px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
-    ul.plain li strong { color: var(--ink); }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-    .pill { display: inline-block; font-size: 13px; padding: 6px 14px; border-radius: 999px; background: #eef6f1; color: var(--accent); font-weight: 600; margin: 4px 6px 4px 0; }
-    .promise { font-size: 22px; line-height: 1.45; letter-spacing: -.01em; }
-    .cta { background: var(--ink); color: #fff; border-radius: 24px; padding: 72px 40px; text-align: center; }
-    .cta h2 { color: #fff; }
-    .cta p { color: #bdbdbd; margin: 14px auto 30px; max-width: 46ch; }
-    .cta .btn-primary { background: #fff; color: var(--ink); }
-    footer { padding: 40px 0; color: var(--muted); font-size: 14px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--line); }
-    @media (max-width: 760px) { .split { grid-template-columns: 1fr; gap: 32px; } .hero { padding: 64px 0 56px; } .cta { padding: 48px 24px; } }
-  </style>
+  <title>Home | Let's Trip GH</title>
+  <meta name="description" content="Let's Trip GH: Ghanaian-owned travel and tourism across Ghana and beyond." />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="stripe"></div>
-  <nav class="top">
-    <div class="wrap">
-      <a class="logo" href="#home">Let's Trip <span>GH</span></a>
-      <div class="menu">
-        <a href="#about">About Us</a>
-        <a href="#destinations">Destinations</a>
-        <a href="#packages">Tours &amp; Packages</a>
-        <a href="#experiences">Experiences</a>
-        <a href="#services">Travel Services</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact Us</a>
-      </div>
-    </div>
-  </nav>
-
-  <header class="hero" id="home">
-    <div class="wrap">
-      <p class="eyebrow">Let's Trip GH</p>
-      <h1>Your Next Adventure Awaits You!</h1>
-      <p class="lead">Discover Ghana and beyond with unforgettable travel experiences designed around you. From breathtaking destinations and cultural heritage to exciting adventures, relaxing getaways and international holidays, we make every journey worth remembering.</p>
-      <p class="lead">Whether you are exploring Ghana for the first time, reconnecting with your African roots, travelling with friends and family, or planning your next international holiday, Let's Trip GH is your trusted travel companion.</p>
-      <p class="tagline">Explore More. Experience More. Travel Better.</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#contact">Plan my trip</a>
-        <a class="btn btn-ghost" href="#packages">View tours &amp; packages</a>
-      </div>
-    </div>
-  </header>
-
-  <section class="block" id="about">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">About Us</p>
-        <h2>Travel should be more than moving from one place to another.</h2>
-      </div>
-      <div>
-        <p class="muted">At Let's Trip GH, we believe travel should be an opportunity to explore, connect, discover and create memories that last a lifetime.</p>
-        <p class="muted">We are a Ghanaian-owned travel and tourism company committed to delivering exceptional travel experiences through carefully planned tours, personalised holiday packages, cultural encounters and adventure activities.</p>
-        <p class="muted">Based in Ghana, we specialise in showcasing the beauty, culture, history and diversity of Ghana while connecting travellers to exciting destinations across Africa and beyond.</p>
-        <p class="muted">Our mission is to make travel accessible, enjoyable, memorable and seamless for everyone.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="packages">
-    <div class="wrap">
-      <p class="eyebrow">What We Do</p>
-      <h2>Tours, adventure, holidays and more.</h2>
-      <div class="grid">
-        <div class="card"><h3>Tours &amp; Destination Experiences</h3><p>Explore Ghana through city tours, heritage experiences, cultural excursions, nature trips and carefully curated destination packages.</p></div>
-        <div class="card"><h3>Adventure &amp; Outdoor Activities</h3><p>Enjoy hiking, camping, biking, paintballing, surfing, diving, waterfalls and exciting outdoor experiences.</p></div>
-        <div class="card"><h3>Holiday &amp; International Travel</h3><p>Discover exciting destinations through customised local and international holiday packages, group trips and weekend getaways.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="services">
-    <div class="wrap">
-      <p class="eyebrow">Travel Services</p>
-      <h2>Flights, hotels, visas and personal arrangements.</h2>
-      <p class="muted" style="margin-top:20px;max-width:60ch;">Get assistance with flight reservations, hotel accommodation, visa application support and personalised travel arrangements.</p>
-    </div>
-  </section>
-
-  <section class="block" id="destinations">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Destinations</p>
-        <h2>Discover Ghana with us.</h2>
-        <p class="muted" style="margin-top:20px;">Ghana is a destination filled with history, culture, adventure and natural beauty. Let's Trip GH provides opportunities to experience the country beyond the ordinary tourist attractions.</p>
-      </div>
-      <ul class="plain" style="margin-top:0;">
-        <li>Accra's vibrant city life and historical landmarks.</li>
-        <li>Cape Coast and Elmina's rich heritage.</li>
-        <li>Kakum National Park and its famous canopy walkway.</li>
-        <li>The beautiful waterfalls and mountains of the Volta Region.</li>
-        <li>Ghana's beaches, local communities and traditional festivals.</li>
-        <li>Authentic Ghanaian food, arts, crafts and cultural experiences.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block" id="experiences">
-    <div class="wrap">
-      <p class="eyebrow">Experiences</p>
-      <h2>Reconnect with Ghana.</h2>
-      <p class="muted" style="margin-top:20px;max-width:60ch;">Traditional naming ceremonies, heritage photography, local cuisine, cultural performances and community experiences.</p>
-      <div style="margin-top:20px;">
-        <span class="pill">Cultural</span><span class="pill">Heritage</span><span class="pill">Food</span><span class="pill">Adventure</span><span class="pill">Beaches</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="why">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Why Choose Us</p>
-        <h2>Why Choose Let's Trip GH?</h2>
-        <p class="muted" style="margin-top:20px;">We understand that every traveller has different interests, expectations and budgets. That is why we focus on creating travel experiences that are meaningful, enjoyable and professionally organised.</p>
-      </div>
-      <ul class="plain" style="margin-top:0;">
-        <li><strong>Personalised Experiences:</strong> Trips designed around your interests and travel goals.</li>
-        <li><strong>Professional Planning:</strong> Attention to detail from enquiry to the completion of your journey.</li>
-        <li><strong>Affordable Travel Options:</strong> Packages designed to accommodate different budgets.</li>
-        <li><strong>Local Destination Knowledge:</strong> Authentic experiences guided by local insight.</li>
-        <li><strong>Customer-Focused Service:</strong> We prioritise your comfort, satisfaction and travel experience.</li>
-        <li><strong>Flexible Travel Solutions:</strong> Individual holidays, group adventures, corporate trips and customised itineraries.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="block" id="promise">
-    <div class="wrap">
-      <p class="eyebrow">Our Promise</p>
-      <p class="promise">We aim to take the stress out of travel planning while creating opportunities for exploration, relaxation, adventure and meaningful connections.</p>
-      <p class="muted" style="margin-top:24px;max-width:62ch;">Whether it is a one-day excursion, a weekend escape, a cultural journey or an international holiday, we are here to make your travel dreams a reality.</p>
-    </div>
-  </section>
-
-  <section class="block" id="gallery">
-    <div class="wrap">
-      <p class="eyebrow">Gallery</p>
-      <h2>Travel photos and videos.</h2>
-      <p class="muted" style="margin-top:20px;">Coming soon.</p>
-    </div>
-  </section>
-
-  <section class="block" id="contact">
-    <div class="wrap">
-      <div class="cta">
-        <h2>Ready for your next adventure?</h2>
-        <p>Your next unforgettable experience starts here. Explore new destinations, discover different cultures and create memories with Let's Trip GH.</p>
-        <a class="btn btn-primary" href="mailto:hello@example.com">Contact us</a>
-      </div>
-    </div>
-  </section>
-
+<div class="stripe"></div>
+<nav class="top">
   <div class="wrap">
-    <footer>
-      <span>© 2026 Let's Trip GH · Ghanaian-owned</span>
-      <span>Let's make your next trip extraordinary!</span>
-    </footer>
+    <a class="logo" href="index.html">Let's Trip <span>GH</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu"><a href="about.html">About Us</a><a href="destinations.html">Destinations</a><a href="tours.html">Tours & Packages</a><a href="experiences.html">Experiences</a><a href="services.html">Travel Services</a><a href="gallery.html">Gallery</a><a href="contact.html">Contact Us</a></div>
   </div>
+</nav>
+
+<header class="hero" id="home"><div class="wrap">
+  <p class="eyebrow">Let's Trip GH</p>
+  <h1>Your Next Adventure Awaits You!</h1>
+  <p class="lead">Discover Ghana and beyond with unforgettable travel experiences designed around you. From breathtaking destinations and cultural heritage to exciting adventures, relaxing getaways and international holidays, we make every journey worth remembering.</p>
+  <p class="lead">Whether you are exploring Ghana for the first time, reconnecting with your African roots, travelling with friends and family, or planning your next international holiday, Let's Trip GH is your trusted travel companion.</p>
+  <p class="tagline">Explore More. Experience More. Travel Better.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="contact.html">Plan my trip</a>
+    <a class="btn btn-ghost" href="tours.html">View tours &amp; packages</a>
+  </div>
+</div></header>
+<section class="block"><div class="wrap">
+  <p class="eyebrow">What We Do</p>
+  <h2>Tours, adventure, holidays and more.</h2>
+  <div class="grid">
+    <div class="card"><h3>Tours &amp; Destination Experiences</h3><p>Explore Ghana through city tours, heritage experiences, cultural excursions, nature trips and carefully curated destination packages.</p></div>
+    <div class="card"><h3>Adventure &amp; Outdoor Activities</h3><p>Enjoy hiking, camping, biking, paintballing, surfing, diving, waterfalls and exciting outdoor experiences.</p></div>
+    <div class="card"><h3>Holiday &amp; International Travel</h3><p>Discover exciting destinations through customised local and international holiday packages, group trips and weekend getaways.</p></div>
+  </div>
+</div></section>
+<section class="block"><div class="wrap">
+  <div class="cta">
+    <h2>Ready for your next adventure?</h2>
+    <p>Your next unforgettable experience starts here. Explore new destinations, discover different cultures and create memories with Let's Trip GH.</p>
+    <a class="btn btn-primary" href="contact.html">Contact us</a>
+  </div>
+</div></section>
+<div class="wrap"><footer><span>&copy; 2026 Let's Trip GH &middot; Ghanaian-owned</span><span>Let's make your next trip extraordinary!</span></footer></div>
+<script src="main.js"></script>
 </body>
 </html>
