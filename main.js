@@ -35,3 +35,14 @@
     targets.forEach(function (el) { el.classList.add('in'); });
   }
 })();
+
+// Mobile swipe: highlight the card that is centred in the strip
+(function () {
+  var strip = document.querySelector('.photo-swipe');
+  if (!strip || !('IntersectionObserver' in window)) return;
+  var cards = strip.querySelectorAll('.photo');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { en.target.classList.toggle('active', en.intersectionRatio > 0.6); });
+  }, { root: strip, threshold: [0.6] });
+  cards.forEach(function (c) { io.observe(c); });
+})();
