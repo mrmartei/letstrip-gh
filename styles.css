@@ -128,3 +128,5 @@ html.menu-open, html.menu-open body { overflow: hidden; touch-action: none; over
 .hero-photo .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
 
 @media (max-width: 760px) { .hero-photo .actions { flex-wrap: nowrap; gap: 8px; } .hero-photo .actions .btn { padding: 12px 14px; font-size: 13px; white-space: nowrap; } }
+
+@media (max-width: 760px) { .photo-swipe { margin-left: 14px; margin-right: 14px; } }

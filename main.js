@@ -62,7 +62,8 @@
         card.style.opacity = '1';
       } else {
         var depth = Math.min(i, 3);
-        card.style.transform = 'translateY(' + (depth * 12) + 'px) scale(' + (1 - depth * 0.04) + ')';
+        var side = (i % 2 === 1) ? 1 : -1;
+        card.style.transform = 'translateX(' + (side * depth * 9) + 'px) translateY(' + (depth * 6) + 'px) rotate(' + (side * depth * 3.5) + 'deg) scale(' + (1 - depth * 0.03) + ')';
         card.style.opacity = i > 3 ? '0' : '1';
       }
     });
