@@ -122,3 +122,5 @@ html.menu-open, html.menu-open body { overflow: hidden; touch-action: none; over
 .hero-intro { padding: 56px 0 72px; }
 .hero-intro .lead { margin-top: 0; }
 .hero-intro .actions { margin-top: 28px; }
+
+.hero-photo .actions { margin-top: 32px; display: flex; gap: 12px; flex-wrap: wrap; }
