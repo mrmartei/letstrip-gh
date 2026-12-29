@@ -1,7 +1,7 @@
 :root { --ink:#0f0f0f; --muted:#6b6b6b; --line:#ebebe6; --bg:#fafaf7; --accent:#0a7a4b; --gold:#f2b705; --red:#c8102e; --ease: cubic-bezier(.2,.7,.2,1); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
-body { font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
+body { font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.65; }
 a { color: inherit; text-decoration: none; transition: color .25s var(--ease), opacity .25s var(--ease), background-color .25s var(--ease); }
 .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
 .stripe { height: 4px; background: linear-gradient(90deg, var(--red) 33%, var(--gold) 33% 66%, var(--accent) 66%); }
@@ -29,6 +29,7 @@ nav.top .wrap { display: flex; justify-content: space-between; align-items: cent
 .hero { padding: 104px 0 88px; }
 .page-hero { padding: 88px 0 48px; }
 .eyebrow { font-size: 13px; text-transform: uppercase; letter-spacing: .14em; color: var(--accent); font-weight: 600; margin-bottom: 18px; }
+h1, h2, h3, .logo, .btn { font-family: "Bricolage Grotesque", sans-serif; }
 h1 { font-size: clamp(42px, 7vw, 76px); line-height: 1.02; letter-spacing: -.035em; font-weight: 700; max-width: 14ch; }
 .page-hero h1 { font-size: clamp(36px, 6vw, 60px); }
 .lead { font-size: 19px; color: var(--muted); max-width: 52ch; margin-top: 24px; }
