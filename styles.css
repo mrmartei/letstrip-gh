@@ -130,3 +130,15 @@ html.menu-open, html.menu-open body { overflow: hidden; touch-action: none; over
 @media (max-width: 760px) { .hero-photo .actions { flex-wrap: nowrap; gap: 8px; } .hero-photo .actions .btn { padding: 12px 14px; font-size: 13px; white-space: nowrap; } }
 
 @media (max-width: 760px) { .photo-swipe { margin-left: 14px; margin-right: 14px; } }
+
+/* Containerless text: items sit on the canvas, separated by divider lines */
+.grid { counter-reset: item; gap: 0 40px; }
+.card { background: none; border: 0; border-top: 1px solid var(--ink); border-radius: 0; padding: 20px 0 32px; box-shadow: none; counter-increment: item; }
+.card:hover { transform: none; box-shadow: none; border-color: var(--accent); }
+.card::before { content: "0" counter(item); display: block; font-size: 12px; letter-spacing: .14em; color: var(--accent); font-weight: 600; margin-bottom: 14px; }
+.cta { background: none; color: var(--ink); border-radius: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 56px 0; text-align: left; }
+.cta h2 { color: var(--ink); }
+.cta p { color: var(--muted); margin-left: 0; }
+.cta .btn-primary { background: var(--ink); color: #fff; }
+.gallery-empty { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 40px 0; text-align: left; }
+@media (max-width: 760px) { .grid { gap: 0; } .cta { padding: 40px 0; } }
