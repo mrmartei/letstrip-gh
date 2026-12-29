@@ -36,13 +36,76 @@
   }
 })();
 
-// Mobile swipe: highlight the card that is centred in the strip
+// Mobile card stack: swipe the top photo away to reveal the next
 (function () {
-  var strip = document.querySelector('.photo-swipe');
-  if (!strip || !('IntersectionObserver' in window)) return;
-  var cards = strip.querySelectorAll('.photo');
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) { en.target.classList.toggle('active', en.intersectionRatio > 0.6); });
-  }, { root: strip, threshold: [0.6] });
-  cards.forEach(function (c) { io.observe(c); });
+  var stack = document.querySelector('.photo-swipe');
+  if (!stack) return;
+  var mq = window.matchMedia('(max-width: 760px)');
+  var cards = Array.prototype.slice.call(stack.querySelectorAll('.photo'));
+  var order = cards.slice();
+  var drag = null;
+
+  function layout() {
+    order.forEach(function (card, i) {
+      card.style.zIndex = String(order.length - i);
+      if (i === 0) {
+        card.style.transform = '';
+        card.style.opacity = '1';
+      } else {
+        var depth = Math.min(i, 3);
+        card.style.transform = 'translateY(' + (depth * 12) + 'px) scale(' + (1 - depth * 0.04) + ')';
+        card.style.opacity = i > 3 ? '0' : '1';
+      }
+    });
+  }
+
+  function dismiss(dir) {
+    var top = order.shift();
+    top.style.transition = 'transform .45s cubic-bezier(.2,.7,.2,1), opacity .45s';
+    top.style.transform = 'translateX(' + (dir * 130) + '%) rotate(' + (dir * 14) + 'deg)';
+    top.style.opacity = '0';
+    setTimeout(function () {
+      top.style.transition = '';
+      order.push(top);
+      layout();
+    }, 420);
+    layout();
+  }
+
+  function reset(card) {
+    card.style.transition = 'transform .35s cubic-bezier(.2,.7,.2,1)';
+    card.style.transform = '';
+    setTimeout(function () { card.style.transition = ''; }, 360);
+  }
+
+  stack.addEventListener('pointerdown', function (e) {
+    if (!mq.matches || !order.length) return;
+    drag = { x: e.clientX, card: order[0], id: e.pointerId, dx: 0 };
+    drag.card.style.transition = 'none';
+    stack.setPointerCapture(e.pointerId);
+  });
+  stack.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    drag.dx = e.clientX - drag.x;
+    drag.card.style.transform = 'translateX(' + drag.dx + 'px) rotate(' + (drag.dx / 20) + 'deg)';
+  });
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = drag.dx;
+    var card = drag.card;
+    drag = null;
+    if (Math.abs(dx) > 70) {
+      dismiss(dx > 0 ? 1 : -1);
+    } else {
+      reset(card);
+    }
+  }
+  stack.addEventListener('pointerup', end);
+  stack.addEventListener('pointercancel', end);
+
+  function sync() {
+    if (mq.matches) { layout(); } else { cards.forEach(function (c) { c.style.transform = ''; c.style.opacity = ''; c.style.zIndex = ''; }); order = cards.slice(); }
+  }
+  mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
+  sync();
 })();
