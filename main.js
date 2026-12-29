@@ -1,6 +1,15 @@
 (function () {
   var btn = document.querySelector('.burger');
   var menu = document.querySelector('.menu');
+  var navWrap = menu && menu.parentNode;
+  var mqm = window.matchMedia('(max-width: 760px)');
+  function place() {
+    if (!menu) return;
+    if (mqm.matches) { document.body.appendChild(menu); }
+    else if (menu.parentNode !== navWrap) { navWrap.appendChild(menu); }
+  }
+  place();
+  (mqm.addEventListener ? mqm.addEventListener('change', place) : mqm.addListener(place));
   var backdrop = document.createElement('div');
   backdrop.className = 'backdrop';
   document.body.appendChild(backdrop);
