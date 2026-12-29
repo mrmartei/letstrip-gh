@@ -9,6 +9,7 @@
     if (btn) { btn.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
     if (menu) menu.classList.toggle('open', open);
     backdrop.classList.toggle('show', open);
+    document.documentElement.classList.toggle('menu-open', open);
   }
 
   if (btn && menu) {
