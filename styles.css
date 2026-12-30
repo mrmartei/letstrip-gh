@@ -229,3 +229,15 @@ main, section, header, footer { max-width: 100%; overflow-x: clip; }
 .foot-grid .socials a { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); transition: background .3s var(--ease), color .3s var(--ease), transform .3s var(--ease); }
 .foot-grid .socials a:hover { background: var(--ink); color: #fff; transform: translateY(-2px); }
 .socials svg { width: 18px; height: 18px; }
+
+/* Coming-soon auth */
+.soon-tag { display: inline-block; margin-top: 22px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); padding: 4px 10px; border-radius: 99px; }
+.google-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin-top: 14px; background: #fff; color: var(--ink); border: 1px solid var(--line); }
+.google-btn svg { width: 18px; height: 18px; }
+.google-btn:disabled, .auth-fields:disabled { opacity: .45; filter: grayscale(1); cursor: not-allowed; }
+.google-btn:disabled { pointer-events: none; }
+.auth-fields { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: 18px; }
+.auth-fields:disabled .btn { pointer-events: none; background: #ddd; color: #777; border-color: #ddd; }
+.or-line { text-align: center; margin: 22px 0 0; color: var(--muted); font-size: 13px; position: relative; }
+.or-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; border-top: 1px solid var(--line); }
+.or-line span { position: relative; background: var(--bg); padding: 0 12px; }
