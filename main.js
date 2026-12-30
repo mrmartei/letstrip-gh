@@ -24,7 +24,7 @@
   if (btn && menu) {
     btn.addEventListener('click', function () { setOpen(!menu.classList.contains('open')); });
     backdrop.addEventListener('click', function () { setOpen(false); });
-    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+    menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { if (a.parentNode.classList.contains('has-sub') && a === a.parentNode.firstElementChild && window.innerWidth <= 760) return; setOpen(false); }); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
   }
 
