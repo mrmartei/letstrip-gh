@@ -24,17 +24,34 @@
   <h1>Book your trip.</h1>
   <p class="lead">Tell us what you would like to do and we will confirm availability and details with you.</p>
 </div></header>
-<section class="block"><div class="wrap login-wrap" style="max-width:560px;margin-left:0">
-  <form class="login-form" id="booking-form">
-    <label>Full name<input type="text" name="name" autocomplete="name" required /></label>
-    <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-    <label>Phone / WhatsApp<input type="tel" name="phone" autocomplete="tel" required /></label>
-    <label>Tour<select name="tour"><option>Kakum, Cape Coast and Elmina Day Tour</option><option>Quad Bike Adventure, Akosombo</option><option>Ada Aqua Safari</option><option>Private Ashanti Tour by Air</option><option>Fly from Accra: Mole Safari, Larabanga and Mystic Stone</option><option>Accra Nightlife Tour</option><option>Cape Coast Castle, Assin Manso Slave River and Kakum</option><option>Authentic Ghanaian Cooking Class in Accra</option><option>Wli Waterfall and Tafi Atome Monkey Sanctuary</option><option>Aburi Botanical Gardens and Boti Falls</option><option>Custom trip / other</option></select></label>
-    <label>Preferred date<input type="date" name="date" /></label>
-    <label>Number of travellers<input type="number" name="people" min="1" value="1" /></label>
-    <label>Notes<textarea name="message" rows="3"></textarea></label>
-    <button class="btn btn-primary" type="submit">Request booking</button>
-    <p class="form-note" id="booking-note" role="status"></p>
+<section class="block"><div class="wrap book-wrap">
+  <form class="book-form" id="booking-form">
+    <h2>Book &amp; customise your trip</h2>
+    <p class="muted">Tell us about your dream trip and we will craft a personalised experience just for you.</p>
+    <h3>Travel details</h3>
+    <div class="book-grid">
+      <label>Full name *<input type="text" name="name" autocomplete="name" required /></label>
+      <label>Phone number *<input type="tel" name="phone" autocomplete="tel" required /></label>
+      <label>Email address *<input type="email" name="email" autocomplete="email" required /></label>
+      <label>Home country / city / state *<input type="text" name="home" required /></label>
+      <label>Arrival date *<input type="date" name="arrival" required /></label>
+      <label>Departure date *<input type="date" name="departure" required /></label>
+      <label>Number of travellers *<input type="number" name="people" min="1" value="1" required /></label>
+      <label>Special requirements? *<select name="special" required><option>No</option><option>Yes</option></select></label>
+    </div>
+    <label id="special-wrap" hidden>Please specify<textarea name="special_text" rows="2"></textarea></label>
+    <h3>Tour preferences</h3>
+    <div class="book-grid">
+      <label>Tour you are interested in<select name="tour"><option value="">Not sure yet</option><option>Kakum, Cape Coast and Elmina Day Tour</option><option>Quad Bike Adventure, Akosombo</option><option>Ada Aqua Safari</option><option>Private Ashanti Tour by Air</option><option>Fly from Accra: Mole Safari, Larabanga and Mystic Stone</option><option>Accra Nightlife Tour</option><option>Cape Coast Castle, Assin Manso Slave River and Kakum</option><option>Authentic Ghanaian Cooking Class in Accra</option><option>Wli Waterfall and Tafi Atome Monkey Sanctuary</option><option>Aburi Botanical Gardens and Boti Falls</option></select></label>
+      <label>Preferred tour type *<select name="type" required><option>Cultural &amp; Heritage Exploration</option><option>Nature &amp; Adventure</option><option>Wildlife &amp; Safari</option><option>Beach &amp; Relaxation</option><option>City &amp; Market Experience</option><option>Volunteer &amp; Community Engagement</option><option>Other</option></select></label>
+    </div>
+    <p class="muted small">Areas of interest (select all that apply)</p>
+    <div class="chk-grid"><label class="chk"><input type="checkbox" name="interest" value="Culture" /> Culture</label><label class="chk"><input type="checkbox" name="interest" value="History" /> History</label><label class="chk"><input type="checkbox" name="interest" value="Food" /> Food</label><label class="chk"><input type="checkbox" name="interest" value="Festivals" /> Festivals</label><label class="chk"><input type="checkbox" name="interest" value="Beaches" /> Beaches</label><label class="chk"><input type="checkbox" name="interest" value="Shopping" /> Shopping</label><label class="chk"><input type="checkbox" name="interest" value="Safari" /> Safari</label><label class="chk"><input type="checkbox" name="interest" value="Waterfalls" /> Waterfalls</label><label class="chk"><input type="checkbox" name="interest" value="Volunteer" /> Volunteer</label><label class="chk"><input type="checkbox" name="interest" value="Wedding / Events" /> Wedding / Events</label><label class="chk"><input type="checkbox" name="interest" value="Real Estate tour" /> Real Estate tour</label><label class="chk"><input type="checkbox" name="interest" value="Naming ceremony" /> Naming ceremony</label></div>
+    <label>Tell us about your ideal tour<textarea name="message" rows="4"></textarea></label>
+    <h3>How did you hear about us?</h3>
+    <label><select name="hear"><option value="">Select</option><option>Google Search</option><option>TripAdvisor</option><option>Social Media</option><option>Recommendation</option><option>Blog or Article</option><option>Other</option></select></label>
+    <button class="btn btn-primary" type="submit">Send booking request</button>
+    <p class="form-note" id="booking-note" role="status">We will contact you soon to start planning your personalised itinerary.</p>
   </form>
 </div></section>
 <footer class="site-footer"><div class="wrap">

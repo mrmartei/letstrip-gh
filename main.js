@@ -194,21 +194,18 @@
 (function () {
   var f = document.getElementById('booking-form');
   if (!f) return;
+  var sp = f.elements.special, wrap = document.getElementById('special-wrap');
+  sp.addEventListener('change', function () { wrap.hidden = sp.value !== 'Yes'; });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = function (n) { return (f.elements[n].value || '').trim(); };
-    var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nPhone: ' + v('phone') + '\nTour: ' + v('tour') + '\nDate: ' + v('date') + '\nTravellers: ' + v('people') + '\n\n' + v('message');
-    window.location.href = 'mailto:letstripghofficial@gmail.com?subject=' + encodeURIComponent('Booking request: ' + v('tour')) + '&body=' + encodeURIComponent(body);
+    var ints = Array.prototype.map.call(f.querySelectorAll('input[name=interest]:checked'), function (c) { return c.value; }).join(', ');
+    var body = 'Name: ' + v('name') + '\nPhone: ' + v('phone') + '\nEmail: ' + v('email') + '\nFrom: ' + v('home') +
+      '\nArrival: ' + v('arrival') + '\nDeparture: ' + v('departure') + '\nTravellers: ' + v('people') +
+      '\nSpecial requirements: ' + v('special') + (v('special') === 'Yes' ? ' - ' + v('special_text') : '') +
+      '\nTour: ' + v('tour') + '\nTour type: ' + v('type') + '\nInterests: ' + ints +
+      '\nHeard about us: ' + v('hear') + '\n\n' + v('message');
+    window.location.href = 'mailto:letstripghofficial@gmail.com?subject=' + encodeURIComponent('Booking request from ' + v('name')) + '&body=' + encodeURIComponent(body);
     document.getElementById('booking-note').textContent = 'Opening your email app. If nothing opens, email letstripghofficial@gmail.com or message us on WhatsApp.';
   });
 })();
-
-/* Mobile menu: tap a parent link to open or close its dropdown */
-document.addEventListener('click', function (e) {
-  var a = e.target.closest && e.target.closest('.has-sub > a');
-  if (!a || window.innerWidth > 760) return;
-  e.preventDefault();
-  var li = a.parentNode, open = li.classList.contains('open');
-  document.querySelectorAll('.has-sub.open').forEach(function (x) { x.classList.remove('open'); });
-  if (!open) li.classList.add('open');
-});
