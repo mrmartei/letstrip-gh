@@ -119,3 +119,35 @@
   mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync);
   sync();
 })();
+
+/* Hero slideshow */
+(function () {
+  var hero = document.querySelector('.hero-photo');
+  if (!hero) return;
+  var slides = hero.querySelectorAll('.slide'), caps = hero.querySelectorAll('.cap'), dots = hero.querySelectorAll('.dot');
+  if (slides.length < 2) return;
+  var i = 0, timer;
+  function show(n) {
+    i = (n + slides.length) % slides.length;
+    for (var k = 0; k < slides.length; k++) {
+      var on = k === i;
+      slides[k].classList.toggle('active', on);
+      if (caps[k]) caps[k].classList.toggle('active', on);
+      if (dots[k]) dots[k].classList.toggle('active', on);
+    }
+  }
+  function start() { clearInterval(timer); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(function () { show(i + 1); }, 5000); }
+  dots.forEach(function (d, k) { d.addEventListener('click', function () { show(k); start(); }); });
+  document.addEventListener('visibilitychange', function () { document.hidden ? clearInterval(timer) : start(); });
+  start();
+})();
+
+/* Login form (demo: nothing is sent or stored) */
+(function () {
+  var f = document.getElementById('login-form');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('login-note').textContent = 'Accounts are coming soon with the Let\u2019s Trip GH app. Please contact us to book.';
+  });
+})();
