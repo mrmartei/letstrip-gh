@@ -269,3 +269,4 @@ main, section, header, footer { max-width: 100%; overflow-x: clip; }
 @media (max-width: 760px) { .page-hero.has-bg { min-height: 34vh; padding: 96px 0 28px; } .page-hero.has-bg h1 { font-size: clamp(26px, 7vw, 34px); max-width: none; } }
 textarea { font: inherit; font-size: 16px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); outline: none; resize: vertical; }
 textarea:focus { border-bottom-color: var(--ink); }
+select, input[type="date"], input[type="number"] { font: inherit; font-size: 16px; padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); outline: none; border-radius: 0; width: 100%; }
