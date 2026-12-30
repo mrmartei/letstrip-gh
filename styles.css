@@ -196,3 +196,14 @@ html, body { max-width: 100%; overflow-x: clip; }
 .foot-base { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 .foot-base a { color: var(--muted); }
 .foot-base a:hover { color: var(--ink); }
+
+/* Mobile hero v2 */
+.m-br { display: none; }
+@media (max-width: 760px) {
+  .m-br { display: inline; }
+  .hero-photo { min-height: 88vh; padding: 120px 0 22px; }
+  .hero-photo h1 { max-width: none; font-size: clamp(26px, 7.4vw, 34px); line-height: 1.08; }
+  .cap-title { color: #fff; }
+  .dots { margin-top: 34px; }
+}
+.cap-title { color: #fff; }
