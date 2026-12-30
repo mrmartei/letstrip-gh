@@ -176,3 +176,16 @@
     }
   });
 })();
+
+/* Contact form: opens the visitor's email app with the enquiry filled in */
+(function () {
+  var f = document.getElementById('contact-form');
+  if (!f) return;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (n) { return (f.elements[n].value || '').trim(); };
+    var body = 'Name: ' + v('name') + '\nEmail: ' + v('email') + '\nPhone: ' + v('phone') + '\n\n' + v('message');
+    window.location.href = 'mailto:letstripghofficial@gmail.com?subject=' + encodeURIComponent('Enquiry from ' + v('name')) + '&body=' + encodeURIComponent(body);
+    document.getElementById('contact-note').textContent = 'Opening your email app. If nothing opens, email letstripghofficial@gmail.com or message us on WhatsApp.';
+  });
+})();
