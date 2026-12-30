@@ -31,7 +31,7 @@
   document.body.classList.add('page-load');
 
   // Scroll reveal for content blocks
-  var targets = document.querySelectorAll('section.block, .card, .promise, .cta, .gallery-empty, .page-hero, .hero .wrap > *');
+  var targets = document.querySelectorAll('section.block, .card, .tour, .promise, .cta, .gallery-empty, .page-hero, .hero .wrap > *');
   targets.forEach(function (el) { el.classList.add('reveal'); });
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
