@@ -175,3 +175,16 @@ html.menu-open, html.menu-open body { overflow: hidden; touch-action: none; over
 .login-form input { font: inherit; font-size: 16px; padding: 14px 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); outline: none; transition: border-color .3s var(--ease); }
 .login-form input:focus { border-bottom-color: var(--ink); }
 .form-note { min-height: 20px; font-size: 14px; color: var(--muted); }
+
+/* Mobile: no sideways scroll, tighter hero */
+html, body { max-width: 100%; overflow-x: clip; }
+@media (max-width: 760px) {
+  .hero-photo { min-height: 68vh; padding: 96px 0 32px; }
+  .hero-photo h1 { font-size: clamp(30px, 8.4vw, 36px); }
+  .hero-photo .actions { margin-top: 20px; }
+  .caps { min-height: 78px; margin-bottom: 12px; }
+  .cap-text { font-size: 15px; }
+  .dots { margin-top: 18px; }
+  .hero-intro { padding: 36px 0 44px; }
+  .block { padding-top: 44px; padding-bottom: 44px; }
+}
