@@ -202,3 +202,13 @@
     document.getElementById('booking-note').textContent = 'Opening your email app. If nothing opens, email letstripghofficial@gmail.com or message us on WhatsApp.';
   });
 })();
+
+/* Mobile menu: tap a parent link to open or close its dropdown */
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('.has-sub > a');
+  if (!a || window.innerWidth > 760) return;
+  e.preventDefault();
+  var li = a.parentNode, open = li.classList.contains('open');
+  document.querySelectorAll('.has-sub.open').forEach(function (x) { x.classList.remove('open'); });
+  if (!open) li.classList.add('open');
+});
