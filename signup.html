@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign up | Let's Trip GH</title>
+  <meta name="description" content="Let's Trip GH: Ghanaian-owned travel and tourism across Ghana and beyond." />
+  <link rel="preload" href="fonts/bricolage-grotesque-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="stripe"></div>
+<nav class="top">
+  <div class="wrap">
+    <a class="logo" href="index.html">Let's Trip <span>GH</span></a>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="menu"><a href="about.html">About Us</a><a href="destinations.html">Destinations</a><a href="tours.html">Tours & Packages</a><a href="experiences.html">Experiences</a><a href="services.html">Travel Services</a><a href="gallery.html">Gallery</a><a href="contact.html" class="active">Contact Us</a></div>
+  </div>
+</nav>
+<section class="hero"><div class="wrap login-wrap">
+  <p class="eyebrow">Join us</p>
+  <h1>Create your account</h1>
+  <p class="lead">Enter your name and email and we will send you a 6-digit code to confirm it.</p>
+  <form class="login-form" id="auth-form" data-mode="signup" novalidate>
+    <div class="auth-step" data-step="email">
+      <label>Full name<input type="text" name="name" autocomplete="name" required /></label><label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required /></label>
+      <button class="btn btn-primary" type="submit">Send me a code</button>
+    </div>
+    <div class="auth-step" data-step="code" hidden>
+      <p class="muted" id="auth-sent"></p>
+      <label>6-digit code<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required /></label>
+      <button class="btn btn-primary" type="submit">Create account</button>
+      <button class="link-btn" type="button" id="auth-back">Use a different email</button>
+    </div>
+    <p class="form-note" id="auth-note" role="status"></p>
+  </form>
+  <p class="muted">Already have an account? <a href="login.html">Log in</a></p>
+</div></section>
+<footer class="site-footer"><div class="wrap">
+  <div class="foot-grid">
+    <div><a class="logo" href="index.html">Let's Trip <span>GH</span></a><p class="muted foot-tag">Let's make your next trip extraordinary!</p></div>
+    <div><h4>Explore</h4><a href="about.html">About Us</a><a href="destinations.html">Destinations</a><a href="tours.html">Tours &amp; Packages</a><a href="experiences.html">Experiences</a><a href="services.html">Travel Services</a><a href="gallery.html">Gallery</a></div>
+    <div><h4>Contact</h4><a href="tel:+233540872008">+233 540 872008</a><a href="https://wa.me/233540872008">WhatsApp us</a><a href="mailto:letstripghofficial@gmail.com">letstripghofficial@gmail.com</a><span class="muted">Cactus Street, GA-092-1927, Accra, Ghana</span></div>
+  </div>
+  <div class="foot-base"><a href="terms.html">Terms &amp; Conditions</a><span>&copy; 2026 Let's Trip GH &middot; Ghanaian-owned</span></div>
+</div></footer>
+<script src="main.js"></script>
+</body>
+</html>

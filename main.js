@@ -142,12 +142,37 @@
   start();
 })();
 
-/* Login form (demo: nothing is sent or stored) */
+/* Email-code login / signup.
+   Fill in AUTH below (Supabase project URL + anon key) to switch on real email codes. */
 (function () {
-  var f = document.getElementById('login-form');
+  var AUTH = { url: '', anonKey: '' };
+  var f = document.getElementById('auth-form');
   if (!f) return;
+  var mode = f.getAttribute('data-mode'), note = document.getElementById('auth-note');
+  var steps = f.querySelectorAll('.auth-step'), email = '';
+  function show(n) { steps.forEach(function (s) { s.hidden = s.getAttribute('data-step') !== n; }); note.textContent = ''; var i = f.querySelector('.auth-step:not([hidden]) input'); if (i) i.focus(); }
+  function call(path, body) {
+    return fetch(AUTH.url + '/auth/v1/' + path, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: AUTH.anonKey }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw new Error(j.msg || j.error_description || 'Something went wrong'); return j; }); });
+  }
+  document.getElementById('auth-back').addEventListener('click', function () { show('email'); });
   f.addEventListener('submit', function (e) {
     e.preventDefault();
-    document.getElementById('login-note').textContent = 'Accounts are coming soon with the Let\u2019s Trip GH app. Please contact us to book.';
+    var step = f.querySelector('.auth-step:not([hidden])').getAttribute('data-step');
+    if (!AUTH.url || !AUTH.anonKey) { note.textContent = 'Email sign-in is being connected. Please check back soon or contact us to book.'; return; }
+    note.textContent = 'One moment...';
+    if (step === 'email') {
+      email = f.elements.email.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { note.textContent = 'Please enter a valid email.'; return; }
+      var data = mode === 'signup' ? { full_name: (f.elements.name.value || '').trim() } : undefined;
+      call('otp', { email: email, create_user: mode === 'signup', data: data })
+        .then(function () { document.getElementById('auth-sent').textContent = 'We sent a code to ' + email + '.'; show('code'); })
+        .catch(function (err) { note.textContent = err.message; });
+    } else {
+      var code = f.elements.code.value.trim();
+      call('verify', { type: 'email', email: email, token: code })
+        .then(function (j) { try { localStorage.setItem('ltgh_session', JSON.stringify({ access_token: j.access_token })); } catch (x) {} note.textContent = 'You are in. Welcome to Let\u2019s Trip GH!'; })
+        .catch(function (err) { note.textContent = err.message || 'That code did not work.'; });
+    }
   });
 })();

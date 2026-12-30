@@ -21,14 +21,21 @@
 <section class="hero"><div class="wrap login-wrap">
   <p class="eyebrow">Welcome back</p>
   <h1>Log in</h1>
-  <p class="lead">Access your trips and bookings. Accounts are launching with the Let's Trip GH app.</p>
-  <form class="login-form" id="login-form" novalidate>
-    <label>Email<input type="email" name="email" autocomplete="email" required /></label>
-    <label>Password<input type="password" name="password" autocomplete="current-password" required /></label>
-    <button class="btn btn-primary" type="submit">Log in</button>
-    <p class="form-note" id="login-note" role="status"></p>
+  <p class="lead">Enter your email and we will send you a 6-digit code. No password needed.</p>
+  <form class="login-form" id="auth-form" data-mode="login" novalidate>
+    <div class="auth-step" data-step="email">
+      <label>Email<input type="email" name="email" autocomplete="email" inputmode="email" required /></label>
+      <button class="btn btn-primary" type="submit">Send me a code</button>
+    </div>
+    <div class="auth-step" data-step="code" hidden>
+      <p class="muted" id="auth-sent"></p>
+      <label>6-digit code<input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]*" required /></label>
+      <button class="btn btn-primary" type="submit">Log in</button>
+      <button class="link-btn" type="button" id="auth-back">Use a different email</button>
+    </div>
+    <p class="form-note" id="auth-note" role="status"></p>
   </form>
-  <p class="muted">Need help? <a href="contact.html">Contact us</a></p>
+  <p class="muted">New here? <a href="signup.html">Create an account</a></p>
 </div></section>
 <footer class="site-footer"><div class="wrap">
   <div class="foot-grid">

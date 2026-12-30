@@ -207,3 +207,6 @@ html, body { max-width: 100%; overflow-x: clip; }
   .dots { margin-top: 34px; }
 }
 .cap-title { color: #fff; }
+.auth-step { display: grid; gap: 18px; }
+.auth-step[hidden] { display: none; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-align: left; cursor: pointer; text-decoration: underline; }
