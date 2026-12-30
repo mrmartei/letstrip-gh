@@ -210,3 +210,15 @@ html, body { max-width: 100%; overflow-x: clip; }
 .auth-step { display: grid; gap: 18px; }
 .auth-step[hidden] { display: none; }
 .link-btn { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--muted); text-align: left; cursor: pointer; text-decoration: underline; }
+
+/* Tour cards */
+.tour-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; margin-top: 40px; }
+.tour { display: block; color: inherit; }
+.tour-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #eee; }
+.tour-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .8s var(--ease); }
+.tour:hover .tour-img img { transform: scale(1.05); }
+.tour-title { display: block; margin-top: 16px; font-size: 19px; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.tour-price { display: block; margin-top: 8px; font-size: 22px; font-weight: 800; }
+.tour-price small { font-size: 14px; font-weight: 400; color: var(--muted); }
+@media (max-width: 980px) { .tour-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .tour-grid { grid-template-columns: 1fr; gap: 32px; } .tour-title { font-size: 18px; } }
