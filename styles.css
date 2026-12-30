@@ -188,3 +188,11 @@ html, body { max-width: 100%; overflow-x: clip; }
   .hero-intro { padding: 36px 0 44px; }
   .block { padding-top: 44px; padding-bottom: 44px; }
 }
+
+/* Legal pages */
+.legal { max-width: 720px; }
+.legal h2 { font-size: 22px; margin: 36px 0 10px; letter-spacing: -.01em; }
+.legal p { margin: 0 0 14px; color: var(--muted); }
+.foot-base { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+.foot-base a { color: var(--muted); }
+.foot-base a:hover { color: var(--ink); }
